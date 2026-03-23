@@ -25,7 +25,7 @@
             Create(true, message, 200, result:result);
 
         public static ApiResponse<TData> CreatedAt(TData result, string message) =>
-            Create(true, message, 201, result);
+            Create(true, message, 201, result:result);
 
         public static ApiResponse<TData> BadRequest(string? message, object? errors) =>
             Create(false, message, 400, errors);
