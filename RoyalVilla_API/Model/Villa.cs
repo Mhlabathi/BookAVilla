@@ -16,5 +16,7 @@ namespace RoyalVilla_API.Model
         public string? ImgUrl { get; set; }
         public DateTime CreateDate { get; set; }
         public DateTime? UpdateDate { get; set; }
+
+        public IEnumerable<VillaAmenities>? Amenities { get; set; }
     }
 }
