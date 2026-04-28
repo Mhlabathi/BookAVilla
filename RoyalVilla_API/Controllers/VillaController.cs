@@ -11,6 +11,7 @@ namespace RoyalVilla_API.Controllers
 {
     [Route("api/villa")]
     [ApiController]
+    [Authorize(Roles = "Customer, Admin")]
     public class VillaController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
@@ -24,7 +25,7 @@ namespace RoyalVilla_API.Controllers
 
         //GET ALL VILLAS
         [HttpGet]
-        [Authorize]
+        [Authorize(Roles = "Admin")]
         [ProducesResponseType(typeof(ApiResponse<IEnumerable<VillaDTO>>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ApiResponse<Object>), StatusCodes.Status500InternalServerError)]
         public async Task<ActionResult<ApiResponse<IEnumerable<VillaDTO>>>> GetVillas()

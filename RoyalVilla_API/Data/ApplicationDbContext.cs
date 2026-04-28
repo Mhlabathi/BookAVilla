@@ -10,6 +10,8 @@ namespace RoyalVilla_API.Data
         public DbSet<Villa> Villa { get; set; }
         public DbSet<User> Users { get; set; }
 
+        public DbSet<VillaAmenities> VillaAmenities { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

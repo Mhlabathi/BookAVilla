@@ -158,6 +158,51 @@ namespace RoyalVilla_API.Migrations
                             UpdateDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
+
+            modelBuilder.Entity("RoyalVilla_API.Model.VillaAmenities", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<int>("VillaId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("VillaId");
+
+                    b.ToTable("VillaAmenities");
+                });
+
+            modelBuilder.Entity("RoyalVilla_API.Model.VillaAmenities", b =>
+                {
+                    b.HasOne("RoyalVilla_API.Model.Villa", "Villa")
+                        .WithMany("Amenities")
+                        .HasForeignKey("VillaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Villa");
+                });
+
+            modelBuilder.Entity("RoyalVilla_API.Model.Villa", b =>
+                {
+                    b.Navigation("Amenities");
+                });
 #pragma warning restore 612, 618
         }
     }

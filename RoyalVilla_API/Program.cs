@@ -75,6 +75,11 @@ builder.Services.AddAutoMapper(m =>
     m.CreateMap<Villa, UpdateVillaDTO>().ReverseMap();
     m.CreateMap<Villa, VillaDTO>().ReverseMap();
     m.CreateMap<User, UserDTO>().ReverseMap();
+    m.CreateMap<VillaAmenities, VillaAmenitiesCreateDTO>().ReverseMap();
+    m.CreateMap<VillaAmenities, VillaAmenitiesUpdateDTO>().ReverseMap();
+    m.CreateMap<VillaAmenities, VillaAmenitiesDTO>()
+    .ForMember(dest => dest.VillaName, opt => opt.MapFrom(src => src.Villa!=null ? src.Villa.Name:null));
+    m.CreateMap<VillaAmenitiesDTO, VillaAmenities>().ReverseMap();
 
 });
 
@@ -95,6 +100,7 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 
 app.UseAuthorization();
+
 
 app.MapControllers();
 
